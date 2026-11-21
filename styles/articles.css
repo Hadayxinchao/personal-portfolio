@@ -17,7 +17,7 @@
 .article-page .blog-content img { max-width: 100%; height: auto; }
 .article-page .blog-image-container { margin: 32px 0; }
 .article-page .blog-image-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 260px),1fr)); gap: 18px; }
-.article-page .blog-image { width: 100%; border: 1px solid var(--border); border-radius: 3px; object-fit: cover; }
+.article-page .blog-image { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 3px; object-fit: cover; }
 .article-page .blog-content .caption { margin: 12px 0 0; font: 11px/1.7 var(--font-mono); color: var(--text-light); text-align: center; }
 .article-page .blog-content .skill-category { background: var(--bg-surface-subtle); border-radius: 3px; padding: 20px; }
 .article-page .article-pagination { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; border-top: 1px solid var(--border); margin-top: 56px; padding-top: 28px; }

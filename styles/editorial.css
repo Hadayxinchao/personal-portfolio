@@ -1,16 +1,11 @@
 /* Original composition inspired by Brittany Chiang, Bento Folio and DevPortfolio.
    Scoped to the portfolio so existing article layouts remain independent. */
 .portfolio-page {
-  --bg-body: #f4f2ec; --bg-surface: #faf9f5; --bg-surface-subtle: #eae7df;
-  --text-dark: #242923; --text-main: #424940; --text-light: #666c61;
-  --border: #d5d8ca; --accent: #a83d28; --accent-hover: #82301f;
-  --accent-light: #eee1d8; --gradient-accent: linear-gradient(#a83d28,#a83d28);
+  --bg-body: light-dark(#f4f2ec, #1b201d); --bg-surface: light-dark(#faf9f5, #242b26); --bg-surface-subtle: light-dark(#eae7df, #303a31);
+  --text-dark: light-dark(#242923, #f0eee5); --text-main: light-dark(#424940, #cbd0c4); --text-light: light-dark(#666c61, #a9b3a3);
+  --border: light-dark(#d5d8ca, #455044); --accent: light-dark(#a83d28, #f29a7f); --accent-hover: light-dark(#82301f, #ffb29d);
+  --accent-light: light-dark(#eee1d8, #49352d); --gradient-accent: linear-gradient(#a83d28,#a83d28);
   --shadow-glow: none; --font-heading: 'Inter', sans-serif;
-}
-[data-theme="dark"] .portfolio-page {
-  --bg-body: #1b201d; --bg-surface: #242b26; --bg-surface-subtle: #303a31;
-  --text-dark: #f0eee5; --text-main: #cbd0c4; --text-light: #a9b3a3;
-  --border: #455044; --accent: #f29a7f; --accent-hover: #ffb29d; --accent-light: #49352d;
 }
 .portfolio-page::before,.portfolio-page::after { display: none; }
 .portfolio-page .container { max-width: 1320px; padding: 24px 52px 32px; }

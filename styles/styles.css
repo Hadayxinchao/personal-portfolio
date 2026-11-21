@@ -3,7 +3,7 @@
    Light & Dark Mode, Glassmorphism, Micro-interactions, Responsive
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts are loaded with <link> in each page's <head> (an @import here would block rendering). */
 
 /* --- Root & Theme Variables --- */
 :root {
@@ -24,79 +24,60 @@
   --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Light Theme (Default) */
-  --bg-body: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #ffffff;
-  --bg-surface-subtle: #f1f5f9;
-  --bg-header: rgba(255, 255, 255, 0.85);
+  /* Color scheme: follow the system unless <meta name="color-scheme"> pins one.
+     The toggle in main.js only edits that <meta>; CSS works without JavaScript. */
+  color-scheme: light dark;
+  --color-scheme: light;
 
-  --text-dark: #0f172a;
-  --text-main: #334155;
-  --text-light: #64748b;
-  --text-muted: #94a3b8;
+  @media (prefers-color-scheme: dark) {
+    --color-scheme: dark;
+  }
 
-  --border: #e2e8f0;
-  --border-focus: #cbd5e1;
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --color-scheme: dark;
+  }
 
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-light: #eef2ff;
-  --accent-glow: rgba(79, 70, 229, 0.12);
-  --gradient-accent: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
-  --gradient-hero: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #0284c7 100%);
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --color-scheme: light;
+  }
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-  --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.15);
+  /* Theme tokens: light-dark(<light>, <dark>) follows the used color-scheme. */
+  --bg-body: light-dark(#f8fafc, #090d16);
+  --bg-surface: light-dark(#ffffff, #0f172a);
+  --bg-surface-elevated: light-dark(#ffffff, #162036);
+  --bg-surface-subtle: light-dark(#f1f5f9, #1e293b);
+  --bg-header: light-dark(rgba(255, 255, 255, 0.85), rgba(9, 13, 22, 0.85));
 
-  --code-bg: #f8fafc;
-  --code-border: #e2e8f0;
-  --code-text: #0f172a;
+  --text-dark: light-dark(#0f172a, #f8fafc);
+  --text-main: light-dark(#334155, #cbd5e1);
+  --text-light: light-dark(#64748b, #94a3b8);
+  --text-muted: light-dark(#94a3b8, #64748b);
 
-  --badge-bg: #f1f5f9;
-  --badge-text: #475569;
-  --badge-border: #e2e8f0;
-}
+  --border: light-dark(#e2e8f0, rgba(255, 255, 255, 0.08));
+  --border-focus: light-dark(#cbd5e1, rgba(255, 255, 255, 0.18));
 
-/* Dark Theme */
-[data-theme="dark"] {
-  --bg-body: #090d16;
-  --bg-surface: #0f172a;
-  --bg-surface-elevated: #162036;
-  --bg-surface-subtle: #1e293b;
-  --bg-header: rgba(9, 13, 22, 0.85);
+  --accent: light-dark(#4f46e5, #6366f1);
+  --accent-hover: light-dark(#4338ca, #818cf8);
+  --accent-light: light-dark(#eef2ff, rgba(99, 102, 241, 0.15));
+  --accent-glow: light-dark(rgba(79, 70, 229, 0.12), rgba(99, 102, 241, 0.25));
+  --gradient-accent: linear-gradient(135deg, light-dark(#4f46e5, #6366f1) 0%, light-dark(#06b6d4, #38bdf8) 100%);
+  --gradient-hero: linear-gradient(135deg, light-dark(#1e1b4b, #ffffff) 0%, light-dark(#4338ca, #cbd5e1) 50%, light-dark(#0284c7, #818cf8) 100%);
 
-  --text-dark: #f8fafc;
-  --text-main: #cbd5e1;
-  --text-light: #94a3b8;
-  --text-muted: #64748b;
+  --shadow-sm: 0 1px 2px 0 light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.5));
+  --shadow-md: 0 4px 6px -1px light-dark(rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.4)), 0 2px 4px -2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --shadow-lg: 0 10px 15px -3px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5)), 0 4px 6px -4px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.4));
+  --shadow-xl: 0 20px 25px -5px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.6)), 0 8px 10px -6px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.5));
+  --shadow-glow: 0 0 22px light-dark(rgba(79, 70, 229, 0.15), rgba(99, 102, 241, 0.2));
 
-  --border: rgba(255, 255, 255, 0.08);
-  --border-focus: rgba(255, 255, 255, 0.18);
+  --code-bg: light-dark(#f8fafc, #0b1120);
+  --code-border: light-dark(#e2e8f0, rgba(255, 255, 255, 0.1));
+  --code-text: light-dark(#0f172a, #e2e8f0);
 
-  --accent: #6366f1;
-  --accent-hover: #818cf8;
-  --accent-light: rgba(99, 102, 241, 0.15);
-  --accent-glow: rgba(99, 102, 241, 0.25);
-  --gradient-accent: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
-  --gradient-hero: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #818cf8 100%);
-
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 25px rgba(99, 102, 241, 0.2);
-
-  --code-bg: #0b1120;
-  --code-border: rgba(255, 255, 255, 0.1);
-  --code-text: #e2e8f0;
-
-  --badge-bg: rgba(255, 255, 255, 0.06);
-  --badge-text: #cbd5e1;
-  --badge-border: rgba(255, 255, 255, 0.1);
+  --badge-bg: light-dark(#f1f5f9, rgba(255, 255, 255, 0.06));
+  --badge-text: light-dark(#475569, #cbd5e1);
+  --badge-border: light-dark(#e2e8f0, rgba(255, 255, 255, 0.1));
 }
 
 /* Base reset */
@@ -303,8 +284,14 @@ body::after {
   transition: all var(--transition-fast);
 }
 
+/* Scrollspy: native :target-current where supported, .target-current from the JS fallback.
+   :is() is forgiving, so browsers without :target-current still apply the rule. */
+.nav-links {
+  scroll-target-group: auto;
+}
+
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links a:is(:target-current, .target-current) {
   color: var(--accent);
   background-color: var(--accent-light);
 }
@@ -1310,6 +1297,28 @@ header:not(.site-header) nav a:hover {
   transform: translateY(0);
 }
 
+/* Show "back to top" once the page is scrolled, without a scroll listener. */
+:root {
+  container-type: scroll-state;
+}
+
+@container scroll-state(scrollable: top) {
+  .scroll-top-btn {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.scroll-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
 .scroll-top-btn:hover {
   background: var(--accent);
   color: #ffffff;
@@ -1317,9 +1326,12 @@ header:not(.site-header) nav a:hover {
   transform: translateY(-2px);
 }
 
-/* Toast Notification */
+/* Toast Notification (popover="manual" in the top layer; .show is the no-popover fallback) */
 .toast-notification {
   position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
   bottom: 2rem;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
@@ -1333,16 +1345,84 @@ header:not(.site-header) nav a:hover {
   z-index: 100;
   opacity: 0;
   visibility: hidden;
-  transition: all var(--transition-normal);
+  transition:
+    opacity var(--transition-normal),
+    transform var(--transition-normal),
+    visibility var(--transition-normal),
+    overlay var(--transition-normal),
+    display var(--transition-normal);
+  transition-behavior: allow-discrete;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.toast-notification[popover]:not(:popover-open) {
+  display: none;
 }
 
 .toast-notification.show {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
+}
+
+.toast-notification:popover-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+@starting-style {
+  .toast-notification:popover-open {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+}
+
+/* Theme toggle shows the icon for the scheme you would switch to.
+   --color-scheme (set on :root) combines the system preference and the override. */
+.theme-icon-sun {
+  display: none;
+}
+
+@container style(--color-scheme: dark) {
+  .theme-icon-sun {
+    display: block;
+  }
+
+  .theme-icon-moon {
+    display: none;
+  }
+}
+
+/* Screen-reader-only text (live region for announcements) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sections take focus after in-page navigation; no ring needed on the whole block. */
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Smooth cross-fade between the home page and articles. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 /* ==========================================================================

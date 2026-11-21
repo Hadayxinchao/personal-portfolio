@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    // Apply a saved light/dark override before first paint. Without one, the page follows the system.
+    try {
+      var t = localStorage.getItem('theme-override');
+      if (t === 'light' || t === 'dark') document.querySelector('meta[name="color-scheme"]').content = t;
+    } catch (e) {}
+  </script>
   <meta name="description" content="Explore Rails Active Record Encryption, encrypted model attributes, configuration, and considerations for protecting application data." />
   <title>Secure Your Rails App with Active Record Encryption | Bui Hoang Ha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/styles.css" />
-  <link rel="stylesheet" href="/styles/editorial.css" />
-  <link rel="stylesheet" href="/styles/articles.css" />
+  <link rel="stylesheet" href="/styles/styles.css?v=modern-web-2" />
+  <link rel="stylesheet" href="/styles/editorial.css?v=modern-web-2" />
+  <link rel="stylesheet" href="/styles/articles.css?v=modern-web-2" />
   <link rel="canonical" href="https://portfolio.hadayxinchao.com/blog/rails-active-record-encryption" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="article" />
@@ -25,6 +33,9 @@
   <meta name="twitter:description" content="Explore Rails Active Record Encryption, encrypted model attributes, configuration, and considerations for protecting application data." />
   <meta name="twitter:image" content="https://portfolio.hadayxinchao.com/images/profile.jpg" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://portfolio.hadayxinchao.com/blog/rails-active-record-encryption", "headline": "Secure Your Rails App with Active Record Encryption", "description": "Explore Rails Active Record Encryption, encrypted model attributes, configuration, and considerations for protecting application data.", "author": {"@type": "Person", "name": "Bui Hoang Ha", "alternateName": "Hadayxinchao", "url": "https://portfolio.hadayxinchao.com/", "sameAs": ["https://github.com/Hadayxinchao", "https://www.linkedin.com/in/hadayxinchao/"]}, "mainEntityOfPage": "https://portfolio.hadayxinchao.com/blog/rails-active-record-encryption", "datePublished": "2025-07-22"}</script>
+  <script type="speculationrules">
+    {"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+  </script>
 </head>
 <body class="portfolio-page article-page">
   <a class="skip-link" href="#article-content">Skip to article</a>
@@ -33,7 +44,7 @@
       <div class="header-inner">
         <a class="header-brand" href="/#hero" aria-label="Bui Hoang Ha Homepage">
           <div class="avatar-wrapper">
-            <img class="avatar-img" src="/images/profile.jpg" alt="Bui Hoang Ha Avatar" />
+            <img class="avatar-img" src="/images/avatar-96.webp" alt="Bui Hoang Ha Avatar" width="48" height="48" />
 
           </div>
           <div class="brand-text">
@@ -56,7 +67,7 @@
           <div class="header-actions">
             <!-- Theme Toggle Button -->
             <button class="theme-toggle-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
-              <svg class="theme-icon-sun" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="5"></circle>
                 <line x1="12" y1="1" x2="12" y2="3"></line>
                 <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -211,6 +222,6 @@ end</code></pre>
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
-  <script src="/scripts/main.js"></script>
+  <script src="/scripts/main.js?v=modern-web-2"></script>
 </body>
 </html>
