@@ -54,6 +54,7 @@
 .project-visual.vault { background: #e9dbce; color: #6a4838; }
 .project-visual.network { background: #e0e2e5; color: #394c61; }
 .project-visual.queue { background: #e9e4c8; color: #635e38; }
+.project-visual.upgrade { background: #ecd8d8; color: #6e3239; }
 .visual-caption { display: flex; justify-content: space-between; font: 9px var(--font-mono); letter-spacing: .06em; }
 .system-diagram { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .system-diagram>span { font: 11px var(--font-mono); padding: 15px 10px; border: 1px solid currentColor; background: #ffffff30; text-align: center; }

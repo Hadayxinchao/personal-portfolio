@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    // Apply a saved light/dark override before first paint. Without one, the page follows the system.
+    try {
+      var t = localStorage.getItem('theme-override');
+      if (t === 'light' || t === 'dark') document.querySelector('meta[name="color-scheme"]').content = t;
+    } catch (e) {}
+  </script>
+  <meta name="description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1. 167 vulnerabilities to 0, five real bugs fixed, CSV export 22× faster." />
+  <title>Rescuing a Legacy Rails App: Rails 5.0 to 8.1, 22× Faster | Bui Hoang Ha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/styles.css?v=modern-web-2" />
+  <link rel="stylesheet" href="/styles/editorial.css?v=modern-web-3" />
+  <link rel="stylesheet" href="/styles/articles.css?v=modern-web-3" />
+  <link rel="canonical" href="https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Hadayxinchao — Bui Hoang Ha" />
+  <meta property="og:title" content="Rescuing a Legacy Rails App: Rails 5.0 to 8.1, 22× Faster | Bui Hoang Ha" />
+  <meta property="og:description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1. 167 vulnerabilities to 0, five real bugs fixed, CSV export 22× faster." />
+  <meta property="og:url" content="https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue" />
+  <meta property="og:image" content="https://portfolio.hadayxinchao.com/images/profile.jpg" />
+  <meta property="og:image:alt" content="Bui Hoang Ha" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Rescuing a Legacy Rails App: Rails 5.0 to 8.1, 22× Faster | Bui Hoang Ha" />
+  <meta name="twitter:description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1. 167 vulnerabilities to 0, five real bugs fixed, CSV export 22× faster." />
+  <meta name="twitter:image" content="https://portfolio.hadayxinchao.com/images/profile.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue", "headline": "Rescuing a Legacy Rails App: From Rails 5.0 to 8.1, One Hop at a Time", "description": "Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1. 167 vulnerabilities to 0, five real bugs fixed, CSV export 22× faster.", "author": {"@type": "Person", "name": "Bui Hoang Ha", "alternateName": "Hadayxinchao", "url": "https://portfolio.hadayxinchao.com/", "sameAs": ["https://github.com/Hadayxinchao", "https://www.linkedin.com/in/hadayxinchao/"]}, "mainEntityOfPage": "https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue", "datePublished": "2026-11-24"}</script>
+  <script type="speculationrules">
+    {"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+  </script>
+</head>
+<body class="portfolio-page article-page">
+  <a class="skip-link" href="#article-content">Skip to article</a>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="header-brand" href="/#hero" aria-label="Bui Hoang Ha Homepage">
+          <div class="avatar-wrapper">
+            <img class="avatar-img" src="/images/avatar-96.webp" alt="Bui Hoang Ha Avatar" width="48" height="48" />
+
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Bui Hoang Ha</span>
+            <span class="brand-role">Backend & DevOps Engineer</span>
+          </div>
+        </a>
+
+        <div class="nav-container">
+          <nav>
+            <ul class="nav-links">
+              <li><a href="/#projects">Projects</a></li>
+              <li><a href="/#experience">Experience</a></li>
+              <li><a href="/#skills">Skills</a></li>
+              <li><a href="/#blog" aria-current="page">Articles</a></li>
+              <li><a href="/#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <!-- Theme Toggle Button -->
+            <button class="theme-toggle-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+              <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <button class="mobile-menu-btn" type="button" aria-label="Open mobile navigation" aria-expanded="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="article-top" class="article-main">
+      <a class="article-back" href="/#blog">← All articles</a>
+      <article aria-labelledby="article-title">
+        <header class="article-heading">
+          <p class="eyebrow">Case study / Ruby on Rails</p>
+          <h1 id="article-title">Rescuing a Legacy Rails App: From Rails 5.0 to 8.1, One Hop at a Time</h1>
+          <div class="article-meta"><span>By Bui Hoang Ha</span><time datetime="2026-11-24">24 Nov 2026</time><span>10 min read</span></div>
+        </header>
+        <div id="article-content" class="blog-content" tabindex="-1">
+          <p class="article-lede">I took an abandoned, multi-tenant Rails SaaS app from <strong>Ruby 2.4 / Rails 5.0</strong>, both end-of-life for years, to <strong>Ruby 3.4 / Rails 8.1</strong>, one version at a time. Each step had green tests and a git tag. Along the way I found five real bugs, including one that let any user wipe an account's data with a single URL. The slowest page went from 38 seconds to 1.7.</p>
+
+          <ul class="article-stats" aria-label="Results at a glance">
+            <li><strong>167 → 0</strong><span>known gem vulnerabilities</span></li>
+            <li><strong>21.9×</strong><span>faster CSV export</span></li>
+            <li><strong>−57%</strong><span>process memory</span></li>
+            <li><strong>5</strong><span>app bugs found and fixed</span></li>
+          </ul>
+
+          <p>All code, notes and raw benchmark data are public: <a href="https://github.com/Hadayxinchao/hours-rails-upgrade" target="_blank" rel="noopener noreferrer">github.com/Hadayxinchao/hours-rails-upgrade</a>. Every claim below links back to a tag or file you can check.</p>
+
+          <h2>The app, and why I picked it</h2>
+          <p><a href="https://github.com/DefactoSoftware/Hours" target="_blank" rel="noopener noreferrer">Hours</a> is an open-source time-tracking SaaS by Defacto Software (MIT licence). Accounts live on subdomains, each in its own Postgres schema. It has clients, projects, hours, mileage, reports, CSV export, billing and invitations. Its last commit was in June 2020.</p>
+          <p>That makes it a realistic "please upgrade our Rails app" codebase. It has real business logic, multi-tenancy, a jQuery and Sass front end, and dependencies that have since died. It also has one thing many client apps don't: a real safety net of 280 specs with 99.3% line coverage.</p>
+          <p>Here is what I measured before touching anything:</p>
+
+          <div class="table-scroll">
+            <table>
+              <tbody>
+                <tr><th scope="row">Runtime</th><td>Ruby 2.4.2 (EOL 2020), Rails 5.0.7 (EOL 2018)</td></tr>
+                <tr><th scope="row">Known gem vulnerabilities</th><td>167 advisories in 26 gems (4 critical, 43 high)</td></tr>
+                <tr><th scope="row">Brakeman</th><td>8 warnings, including SQL injection ×3 and remote code execution ×1</td></tr>
+                <tr><th scope="row">Fresh install</th><td>Failed: <code>mimemagic 0.3.2</code> had been yanked from RubyGems</td></tr>
+                <tr><th scope="row">Production boot</th><td>Crashed: <code>newrelic_rpm 3.9</code> rejects Rails 5.0</td></tr>
+                <tr><th scope="row">Framework defaults</th><td>Still Rails 4.2 behaviour: every 5.0 default switched off</td></tr>
+                <tr><th scope="row">CI</th><td>Travis CI, no longer usable</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Approach: measure first, then one hop at a time</h2>
+          <ol>
+            <li><strong>Reproduce the original environment.</strong> I froze Ruby 2.4 and the 2020 gem set in Docker, so the "before" numbers are measured, not guessed.</li>
+            <li><strong>Build a benchmark that works on every version.</strong> It uses the same seed data (20,000 hour entries) and the same 9 pages, timed through the full Rack stack in production mode. The same script runs on Rails 5.0 and Rails 8.1.</li>
+            <li><strong>Upgrade one minor version at a time.</strong> For each hop: bump the version, run <code>rails app:update</code>, keep the app-specific config, and fix every deprecation. Then get the specs green and tag the commit. Ruby moves alongside Rails only when a gem forces it.</li>
+            <li><strong>Replace dead dependencies</strong> with maintained ones instead of pinning them forever.</li>
+            <li><strong>Optimise last</strong>, on the new stack, using the same benchmark.</li>
+          </ol>
+          <p>The path was 5.0 → 5.1 → 5.2 → 6.0 → 6.1 → 7.0 → 7.1 → 7.2 → 8.0 → 8.1, with Ruby going 2.4 → 2.6 → 2.7 → 3.0 → 3.3 → 3.4. That made seven tagged hops, plus a performance pass. Because each tag is a working app, a client can stop at any hop and still have something deployable.</p>
+
+          <h2>What each hop actually found</h2>
+          <p>Most upgrade work is not dramatic. It is <code>update_attributes</code> → <code>update</code>, <code>uniq</code> → <code>distinct</code>, and config flags. The interesting part is the failures that tests or a quick click-through would <em>not</em> have caught. A few examples:</p>
+
+          <h3>Rails 5.2: a security patch that broke audit logging</h3>
+          <p>The Rails 5.2.8.1 security release (CVE-2022-32224) switched YAML columns to safe loading. The <code>audited</code> gem stores changes as YAML, so every audited write raised <code>Psych::DisallowedClass: Date</code> and 89 specs failed. In production, nobody could have created or edited hours. The fix is an allow-list. But that allow-list is silently ignored by the Psych version on Ruby 2.4, so the Ruby upgrade had to come in the same hop.</p>
+
+          <h3>Rails 6.0: a dependency that changed API under the resolver</h3>
+          <p>Bundler quietly moved <code>rails-assets-chartjs</code> from 1.0 to 4.5, which has a completely different API. Every page with a chart raised an error. I pinned it to 1.x on purpose, and that pin is why I'll close the Dependabot PR that tries to bump it.</p>
+
+          <h3>Rails 7: a CSS regression with zero failing tests</h3>
+          <p>Ruby 3.3 can't run Ruby Sass anymore, so I moved the styles to Dart Sass. Everything compiled and every spec passed. But the Billables, Reports and Projects pages had silently lost their column layouts. The old Neat grid library relied on Sass 3.2 behaviour, where assigning a variable inside a mixin overwrote the global one. I only found it by diffing the compiled CSS rule by rule against a build from the 2020 environment, using a <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/blob/main/script/compare_css.py" target="_blank" rel="noopener noreferrer">small semantic CSS diff script</a>. After a <code>!global</code> patch, 1,474 declarations were identical, and the rest were formatting differences.</p>
+
+          <h3>Rails 7.2: a production cache that only broke in production</h3>
+          <p><code>connection_pool</code> 3.0 switched to keyword arguments, but Rails 7.2's <code>MemCacheStore</code> still passes a hash. The app raised <code>ArgumentError</code> as soon as caching was turned on. The specs run with caching off, so they couldn't see it. I found it by running the store against a real memcached container, and added a spec that builds the production cache store.</p>
+
+          <h3>Rails 8: two crashes that only the production image showed</h3>
+          <p>First, Apartment connects to the database at boot, which breaks <code>assets:precompile</code> in a Docker build with no database. Second, Sprockets 3 can't read its own precompiled manifest with json 3. Development and tests never load that manifest, so only production crashed. Both were found by building and running the real image, not by the test suite.</p>
+
+          <h2>Bugs that were there all along</h2>
+          <p>An upgrade forces you to read code nobody has looked at in years. These five bugs were in the 2020 code, not caused by the upgrade:</p>
+
+          <h3>🔴 Any signed-in user could delete an account's data with one GET request</h3>
+          <p>The report filter took each key from the URL and called it as a method on the query:</p>
+          <pre><code># EntryQuery#filter (2020)
+params[:entry_filter].each do |filter, value|
+  relation = relation.public_send(filter, value)
+end</code></pre>
+          <p>The keys came straight from the URL, so this worked:</p>
+          <pre><code>GET /reports?entry_filter[delete_by]=1=1        # → Hour.delete_by("1=1")
+GET /reports?entry_filter[update_all]=value=0   # → Hour.update_all("value=0")</code></pre>
+          <p>Brakeman did not flag it. I confirmed it with a failing spec (the hours count went from 2 to 0) and fixed it in three layers:</p>
+          <ul>
+            <li>An allow-list of the 8 real filters.</li>
+            <li>Permitted params in the controller.</li>
+            <li>Arel conditions instead of string SQL.</li>
+          </ul>
+          <p>On the running app, the exploit URL now leaves all 20,000 hours untouched.</p>
+
+          <h3>The other four</h3>
+          <ul>
+            <li><strong>"Download CSV" ignored the report filters</strong> and always exported every entry. For a tool people use to invoice, that's a business bug: with a client and "not billed" filter applied, the export should have had 1,840 rows, not 23,000.</li>
+            <li><strong>Report filters crashed or forgot their values</strong> because of a <code>params.permit</code> called on the wrong level.</li>
+            <li><strong>A hardcoded Devise <code>secret_key</code></strong> had been public on GitHub since 2014. Devise now derives its keys from the environment. There is a transition variable, because rotating the key invalidates outstanding password-reset and invitation links.</li>
+            <li><strong>The production cache was broken</strong> (the <code>connection_pool</code> issue above).</li>
+          </ul>
+          <p>Each one has a regression spec that fails without the fix.</p>
+
+          <h2>Replacing dead dependencies</h2>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Before</th><th scope="col">After</th><th scope="col">Note</th></tr></thead>
+              <tbody>
+                <tr><td>Paperclip</td><td>Active Storage</td><td>A tenant-aware, idempotent data migration that keeps the old files for rollback</td></tr>
+                <tr><td>Ruby Sass, CoffeeScript, Uglifier</td><td>Dart Sass, plain JS, Terser</td><td>Compiled CSS proven equivalent by diff</td></tr>
+                <tr><td>Unicorn</td><td>Puma 7</td><td>After fixing module-level state that was a race condition under threads</td></tr>
+                <tr><td>Delayed Job (installed, never used)</td><td>Solid Queue</td><td>Emails no longer go over SMTP inside the web request</td></tr>
+                <tr><td>memcached</td><td>Solid Cache</td><td>One less service to run</td></tr>
+                <tr><td><code>gravatar_image_tag</code> (2014)</td><td>A 15-line helper</td><td>The gem called <code>URI.escape</code>, which Ruby 3 removed, so every page with an avatar raised</td></tr>
+                <tr><td>Travis CI</td><td>GitHub Actions</td><td>Specs, Brakeman, bundler-audit and a production image build</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>One trap is worth calling out. In a schema-per-tenant app, background jobs run outside a request, so they don't know which account they belong to. A Devise email job would look up user #1 in the wrong schema. It would either fail or, worse, email <em>another account's</em> user #1. I wrote a <code>TenantAwareJob</code> concern that stores the tenant when the job is enqueued and wraps the whole job in it, with a spec that reproduces the bug without it.</p>
+
+          <h2>The performance pass</h2>
+          <p>The upgrade alone made the app faster: Ruby 3.4 and the newer Rails cut the CSV export from 38 s to 20 s. But 20 seconds is still broken. The question was why.</p>
+          <p>The benchmark said the CSV export ran 96 queries, which looked harmless. It was wrong, because it didn't count <strong>query-cache hits</strong>. A <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/blob/main/script/benchmark/sql_profile.rb" target="_blank" rel="noopener noreferrer">profiler that counts every statement</a> showed the real numbers:</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Page</th><th scope="col" class="num">SQL statements</th><th scope="col">Cause</th><th scope="col" class="num">After fix</th></tr></thead>
+              <tbody>
+                <tr><td>CSV export</td><td class="num">89,006</td><td>4 lookups per row × 23k rows</td><td class="num"><strong>13</strong></td></tr>
+                <tr><td>Dashboard</td><td class="num">1,769</td><td>2 <code>SUM</code>s per category, recomputed 3× per project</td><td class="num"><strong>66</strong></td></tr>
+                <tr><td>Billables</td><td class="num">1,405</td><td>The same <code>EXISTS</code> check in the controller <em>and</em> the view</td><td class="num"><strong>13</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Cache hits are cheap in SQL time, but each one still builds an Active Record object. That's where the export's 38 million allocations came from. The fixes are ordinary: preloading, one <code>GROUP BY</code> instead of a query per category, memoization, and HAML 6, which cut view rendering time by about 40%.</p>
+          <p>Every optimisation was checked against the old code's output. The CSV exports are byte-identical, the Billables HTML is byte-identical, and the DOM of 18 pages matches.</p>
+
+          <h3>Final numbers</h3>
+          <p>To avoid comparing numbers from different days, I rebuilt all three versions from their own commits and benchmarked them back to back. They used the same data, Postgres 9.6, production mode and a single process.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Page (p50)</th><th scope="col" class="num">Rails 5.0 / Ruby 2.4</th><th scope="col" class="num">Upgrade only</th><th scope="col" class="num">Upgrade + perf</th></tr></thead>
+              <tbody>
+                <tr><td>Reports CSV export (23k rows)</td><td class="num">37,997 ms</td><td class="num">20,002 ms</td><td class="num"><strong>1,735 ms</strong> (21.9×)</td></tr>
+                <tr><td>Billables (~10k rows)</td><td class="num">3,318 ms</td><td class="num">2,114 ms</td><td class="num"><strong>540 ms</strong> (6.1×)</td></tr>
+                <tr><td>Dashboard</td><td class="num">655 ms</td><td class="num">543 ms</td><td class="num"><strong>165 ms</strong> (4.0×)</td></tr>
+                <tr><td>Client detail</td><td class="num">374 ms</td><td class="num">240 ms</td><td class="num"><strong>120 ms</strong> (3.1×)</td></tr>
+                <tr><td>Project detail</td><td class="num">184 ms</td><td class="num">138 ms</td><td class="num"><strong>87 ms</strong> (2.1×)</td></tr>
+                <tr><td>Process memory</td><td class="num">833 MB</td><td class="num">453 MB</td><td class="num"><strong>358 MB</strong> (−57%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>The one mistake I made, and how it was caught</h2>
+          <p>One regression introduced <em>by the upgrade</em> did reach the code. On HAML 5.1 with the newer Rails output buffer, the "New/Edit project" form printed its whole content a second time, as escaped HTML text, under the billable switch. The specs passed because the real inputs were still on the page.</p>
+          <p>I caught it during the performance pass while diffing rendered pages between HAML versions. Rendering the same form on the original 2020 stack confirmed the bug wasn't there before. HAML 6 fixes it, and a new spec asserts that the form has no escaped markup and each input appears once. That spec fails on HAML 5.1.</p>
+          <p>The lesson I'm keeping: <strong>"specs are green" doesn't mean "the page looks the same."</strong> For an upgrade, I now diff the rendered output of key pages before and after each hop, not just at the end.</p>
+
+          <h2>What I deliberately didn't do</h2>
+          <p>Some changes are product decisions, not engineering ones. They're documented for the owner instead of done quietly:</p>
+          <ul>
+            <li><strong>devise_invitable 3.x.</strong> It requires an irreversible data migration and changes when invited users are created, which would change what the Team page shows.</li>
+            <li><strong>Paginating Billables.</strong> It would make the page instant, but it changes how people review entries before invoicing.</li>
+            <li><strong>Switching cookies to JSON-only.</strong> This should wait one session lifetime after deploy, so existing sessions aren't logged out.</li>
+            <li><strong>Propshaft and importmap.</strong> Sprockets is still supported on Rails 8. Moving would mean replacing six jQuery plugins, with no benefit to users.</li>
+          </ul>
+
+          <h2>Result</h2>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Stack</th><td>Ruby 2.4 / Rails 5.0</td><td><strong>Ruby 3.4 / Rails 8.1</strong></td></tr>
+                <tr><th scope="row">Known vulnerabilities</th><td class="num">167</td><td class="num"><strong>0</strong></td></tr>
+                <tr><th scope="row">Brakeman warnings</th><td class="num">8</td><td class="num"><strong>0</strong></td></tr>
+                <tr><th scope="row">Specs</th><td class="num">280</td><td class="num"><strong>298</strong>, 0 deprecation warnings</td></tr>
+                <tr><th scope="row">Locked gems</th><td class="num">290</td><td class="num"><strong>175</strong></td></tr>
+                <tr><th scope="row">Infrastructure</th><td>Postgres, memcached, idle job worker</td><td><strong>Postgres only</strong></td></tr>
+                <tr><th scope="row">Deploy</th><td>Broken</td><td><strong>Multi-stage Docker image, GitHub Actions CI</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The full hop-by-hop log is in <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/blob/main/docs/case-study/UPGRADE_LOG.md" target="_blank" rel="noopener noreferrer">UPGRADE_LOG.md</a>, and the benchmark method and raw JSON are in <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/main/docs/case-study/final" target="_blank" rel="noopener noreferrer">docs/case-study/final</a>.</p>
+
+          <h2>Have an app like this?</h2>
+          <p>If your Rails app is stuck on an old version, I can help with:</p>
+          <ul>
+            <li>An audit and an upgrade plan.</li>
+            <li>A version-by-version upgrade, with green tests at every step.</li>
+            <li>Performance fixes backed by measurements.</li>
+            <li>A Docker and CI setup your team can keep running.</li>
+          </ul>
+          <p>Every step is tagged, so you can stop at any point and still have a working app. <a href="/#contact">Get in touch</a>.</p>
+        </div>
+      </article>
+      <nav class="article-pagination" aria-label="More articles"><a href="/blog/building-backends-at-the-umdenken"><span class="eyebrow">Previous article</span><strong>Building and Operating Backends at The Umdenken</strong><span aria-hidden="true">↗</span></a></nav>
+    </main>
+    <footer class="site-footer">
+      <div>
+        © 2026 Bui Hoang Ha · Made with intention.
+      </div>
+      <div>
+        Ho Chi Minh City, Vietnam · <a href="#article-top">Back to top ↑</a>
+      </div>
+    </footer>
+  </div>
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top" title="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+  <script src="/scripts/main.js?v=modern-web-2"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles/styles.css?v=modern-web-2" />
-  <link rel="stylesheet" href="/styles/editorial.css?v=modern-web-2" />
+  <link rel="stylesheet" href="/styles/editorial.css?v=modern-web-3" />
   <link rel="canonical" href="https://portfolio.hadayxinchao.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="website" />
@@ -241,9 +241,37 @@
               </div>
             </article>
 
+            <!-- Case study: legacy Rails upgrade -->
+            <article class="project-card">
+              <div class="project-visual upgrade" aria-label="Rails 5.0 to Rails 8.1, one version at a time"><div class="visual-caption">RAILS / LEGACY RESCUE<span>03</span></div><div class="system-diagram"><span>AUDIT<small>167 CVEs</small></span><b>→</b><span>UPGRADE<small>5.0 → 8.1</small></span><b>→</b><span>OPTIMISE<small>22× faster</small></span></div><div class="visual-footnote">Case study / open source</div></div>
+              <div>
+                <div class="project-header-row">
+                  <span class="project-badge">Rails Upgrade &amp; Performance</span>
+                  <a href="https://github.com/Hadayxinchao/hours-rails-upgrade" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="Open the Rails upgrade repository on GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+                </div>
+                <h3 class="project-title">Legacy Rails Rescue: 5.0 → 8.1</h3>
+                <p class="project-description">Upgraded an abandoned multi-tenant SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1, one tagged version at a time with green tests. Known vulnerabilities went from 167 to 0. I fixed five real bugs, including a one-URL data wipe, and made the slowest page 22× faster by finding N+1 queries hidden by the query cache.</p>
+              </div>
+              <div>
+                <a class="project-action-link" href="/blog/rails-legacy-rescue">
+                  Read the case study
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <div class="project-tech-bar"><span class="tech-tag">Rails 8</span><span class="tech-tag">Ruby 3.4</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Solid Queue</span><span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span></div>
+              </div>
+            </article>
+
             <!-- Project 1: MLOps Image Classifier -->
             <article class="project-card">
-              <div class="project-visual pipeline" aria-label="ML / DELIVERY PIPELINE"><div class="visual-caption">ML / DELIVERY PIPELINE<span>03</span></div><div class="system-diagram"><span>DATA<small>DVC + S3</small></span><b>→</b><span>TRAIN<small>Python</small></span><b>→</b><span>SHIP<small>Docker + CI</small></span></div><div class="visual-footnote">Architecture sketch / 03</div></div>
+              <div class="project-visual pipeline" aria-label="ML / DELIVERY PIPELINE"><div class="visual-caption">ML / DELIVERY PIPELINE<span>04</span></div><div class="system-diagram"><span>DATA<small>DVC + S3</small></span><b>→</b><span>TRAIN<small>Python</small></span><b>→</b><span>SHIP<small>Docker + CI</small></span></div><div class="visual-footnote">Architecture sketch / 04</div></div>
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">MLOps & Cloud</span>
@@ -278,7 +306,7 @@
 
             <!-- Project 2: Password Manager -->
             <article class="project-card">
-              <div class="project-visual vault" aria-label="RAILS / ENCRYPTED STORAGE"><div class="visual-caption">RAILS / ENCRYPTED STORAGE<span>04</span></div><div class="system-diagram"><span class="vault-symbol">✳</span><span>Private by design.<small>Active Record Encryption</small></span></div><div class="visual-footnote">Architecture sketch / 04</div></div>
+              <div class="project-visual vault" aria-label="RAILS / ENCRYPTED STORAGE"><div class="visual-caption">RAILS / ENCRYPTED STORAGE<span>05</span></div><div class="system-diagram"><span class="vault-symbol">✳</span><span>Private by design.<small>Active Record Encryption</small></span></div><div class="visual-footnote">Architecture sketch / 05</div></div>
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">Rails 8 & Security</span>
@@ -313,7 +341,7 @@
 
             <!-- Project 3: Social Network Platform -->
             <article class="project-card">
-              <div class="project-visual network" aria-label="REALTIME / CONNECTIONS"><div class="visual-caption">REALTIME / CONNECTIONS<span>05</span></div><div class="system-diagram"><span>Client</span><b>↔</b><span>Action Cable</span><b>↔</b><span>Client</span></div><div class="visual-footnote">Architecture sketch / 05</div></div>
+              <div class="project-visual network" aria-label="REALTIME / CONNECTIONS"><div class="visual-caption">REALTIME / CONNECTIONS<span>06</span></div><div class="system-diagram"><span>Client</span><b>↔</b><span>Action Cable</span><b>↔</b><span>Client</span></div><div class="visual-footnote">Architecture sketch / 06</div></div>
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">Fullstack & WebSockets</span>
@@ -340,7 +368,7 @@
 
             <!-- Project 4: Booking Application -->
             <article class="project-card">
-              <div class="project-visual queue" aria-label="ASYNC / RESERVATIONS"><div class="visual-caption">ASYNC / RESERVATIONS<span>06</span></div><div class="system-diagram"><span>Request</span><b>→</b><span>Redis / Sidekiq</span><b>→</b><span>Reserved</span></div><div class="visual-footnote">Architecture sketch / 06</div></div>
+              <div class="project-visual queue" aria-label="ASYNC / RESERVATIONS"><div class="visual-caption">ASYNC / RESERVATIONS<span>07</span></div><div class="system-diagram"><span>Request</span><b>→</b><span>Redis / Sidekiq</span><b>→</b><span>Reserved</span></div><div class="visual-footnote">Architecture sketch / 07</div></div>
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">Distributed & Async</span>
@@ -562,6 +590,20 @@
           <p class="section-kicker">04 / On code, curiosity, and everything between.</p>
           <h2 class="section-header">Notes from the journey</h2>
           <div class="blog-grid">
+            <!-- Article: legacy Rails rescue case study -->
+            <article class="blog-card">
+              <div>
+                <div class="blog-meta">
+                  <span class="blog-category-tag tag-rails">Ruby on Rails</span>
+                  <time datetime="2026-11-24">24 Nov 2026</time>
+                  <span>10 min read</span>
+                </div>
+                <h3 class="blog-title"><a href="/blog/rails-legacy-rescue">Rescuing a Legacy Rails App: From Rails 5.0 to 8.1</a></h3>
+                <p class="blog-excerpt">A version-by-version upgrade of an abandoned SaaS: 167 vulnerabilities to 0, a one-URL data wipe found and fixed, and a CSV export that went from 38 seconds to 1.7.</p>
+              </div>
+              <a class="blog-read-more" href="/blog/rails-legacy-rescue">Read Article <span aria-hidden="true">↗</span></a>
+            </article>
+
             <!-- Article: The Umdenken retrospective -->
             <article class="blog-card">
               <div>
