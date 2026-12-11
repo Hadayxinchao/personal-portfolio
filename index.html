@@ -269,9 +269,37 @@
               </div>
             </article>
 
+            <!-- Case study: double-entry ledger API -->
+            <article class="project-card">
+              <div class="project-visual queue" aria-label="Post, notify and reconcile money movements"><div class="visual-caption">FINTECH / LEDGER API<span>04</span></div><div class="system-diagram"><span>POST<small>Idempotent</small></span><b>→</b><span>NOTIFY<small>Outbox</small></span><b>→</b><span>RECONCILE<small>Nightly</small></span></div><div class="visual-footnote">Case study / open source</div></div>
+              <div>
+                <div class="project-header-row">
+                  <span class="project-badge">Payments Backend &amp; DevOps</span>
+                  <a href="https://github.com/Hadayxinchao/ledger-api" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="Open the Ledger API repository on GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+                </div>
+                <h3 class="project-title">Double-Entry Ledger API</h3>
+                <p class="project-description">A multi-currency ledger where retries, races and crashes can't create or lose money: idempotency keys, row locks in id order, append-only entries and a transactional outbox for signed webhooks. 50 concurrent withdrawals from a wallet that can afford 10 give exactly 10 successes. Ships with CI, GitOps to k3s and Prometheus alerts.</p>
+              </div>
+              <div>
+                <a class="project-action-link" href="/blog/ledger-api">
+                  Read the case study
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <div class="project-tech-bar"><span class="tech-tag">Node.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Docker</span><span class="tech-tag">k3s / Argo CD</span><span class="tech-tag">Prometheus</span></div>
+              </div>
+            </article>
+
             <!-- Project 1: MLOps Image Classifier -->
             <article class="project-card">
-              <div class="project-visual pipeline" aria-label="ML / DELIVERY PIPELINE"><div class="visual-caption">ML / DELIVERY PIPELINE<span>04</span></div><div class="system-diagram"><span>DATA<small>DVC + S3</small></span><b>→</b><span>TRAIN<small>Python</small></span><b>→</b><span>SHIP<small>Docker + CI</small></span></div><div class="visual-footnote">Architecture sketch / 04</div></div>
+              <div class="project-visual pipeline" aria-label="ML / DELIVERY PIPELINE"><div class="visual-caption">ML / DELIVERY PIPELINE<span>05</span></div><div class="system-diagram"><span>DATA<small>DVC + S3</small></span><b>→</b><span>TRAIN<small>Python</small></span><b>→</b><span>SHIP<small>Docker + CI</small></span></div><div class="visual-footnote">Architecture sketch / 05</div></div>
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">MLOps & Cloud</span>
@@ -306,7 +334,7 @@
 
             <!-- Project 2: Password Manager -->
             <article class="project-card">
-              <div class="project-visual vault" aria-label="RAILS / ENCRYPTED STORAGE"><div class="visual-caption">RAILS / ENCRYPTED STORAGE<span>05</span></div><div class="system-diagram"><span class="vault-symbol">✳</span><span>Private by design.<small>Active Record Encryption</small></span></div><div class="visual-footnote">Architecture sketch / 05</div></div>
+              <div class="project-visual vault" aria-label="RAILS / ENCRYPTED STORAGE"><div class="visual-caption">RAILS / ENCRYPTED STORAGE<span>06</span></div><div class="system-diagram"><span class="vault-symbol">✳</span><span>Private by design.<small>Active Record Encryption</small></span></div><div class="visual-footnote">Architecture sketch / 06</div></div>
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">Rails 8 & Security</span>
@@ -341,7 +369,7 @@
 
             <!-- Project 3: Social Network Platform -->
             <article class="project-card">
-              <div class="project-visual network" aria-label="REALTIME / CONNECTIONS"><div class="visual-caption">REALTIME / CONNECTIONS<span>06</span></div><div class="system-diagram"><span>Client</span><b>↔</b><span>Action Cable</span><b>↔</b><span>Client</span></div><div class="visual-footnote">Architecture sketch / 06</div></div>
+              <div class="project-visual network" aria-label="REALTIME / CONNECTIONS"><div class="visual-caption">REALTIME / CONNECTIONS<span>07</span></div><div class="system-diagram"><span>Client</span><b>↔</b><span>Action Cable</span><b>↔</b><span>Client</span></div><div class="visual-footnote">Architecture sketch / 07</div></div>
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">Fullstack & WebSockets</span>
@@ -368,7 +396,7 @@
 
             <!-- Project 4: Booking Application -->
             <article class="project-card">
-              <div class="project-visual queue" aria-label="ASYNC / RESERVATIONS"><div class="visual-caption">ASYNC / RESERVATIONS<span>07</span></div><div class="system-diagram"><span>Request</span><b>→</b><span>Redis / Sidekiq</span><b>→</b><span>Reserved</span></div><div class="visual-footnote">Architecture sketch / 07</div></div>
+              <div class="project-visual queue" aria-label="ASYNC / RESERVATIONS"><div class="visual-caption">ASYNC / RESERVATIONS<span>08</span></div><div class="system-diagram"><span>Request</span><b>→</b><span>Redis / Sidekiq</span><b>→</b><span>Reserved</span></div><div class="visual-footnote">Architecture sketch / 08</div></div>
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">Distributed & Async</span>
@@ -590,6 +618,20 @@
           <p class="section-kicker">04 / On code, curiosity, and everything between.</p>
           <h2 class="section-header">Notes from the journey</h2>
           <div class="blog-grid">
+            <!-- Article: ledger API case study -->
+            <article class="blog-card">
+              <div>
+                <div class="blog-meta">
+                  <span class="blog-category-tag tag-api">Backend</span>
+                  <time datetime="2026-12-11">11 Dec 2026</time>
+                  <span>9 min read</span>
+                </div>
+                <h3 class="blog-title"><a href="/blog/ledger-api">Building a Double-Entry Ledger API That Survives Retries, Races and Crashes</a></h3>
+                <p class="blog-excerpt">Idempotency keys, row locks in id order and a transactional outbox: how a Node.js and PostgreSQL ledger keeps money correct when clients retry, requests race and processes crash.</p>
+              </div>
+              <a class="blog-read-more" href="/blog/ledger-api">Read Article <span aria-hidden="true">↗</span></a>
+            </article>
+
             <!-- Article: legacy Rails rescue case study -->
             <article class="blog-card">
               <div>

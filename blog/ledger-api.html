@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    // Apply a saved light/dark override before first paint. Without one, the page follows the system.
+    try {
+      var t = localStorage.getItem('theme-override');
+      if (t === 'light' || t === 'dark') document.querySelector('meta[name="color-scheme"]').content = t;
+    } catch (e) {}
+  </script>
+  <meta name="description" content="Case study: a multi-currency double-entry ledger in Node.js, TypeScript and PostgreSQL. Idempotent postings, no overdrafts under 50 concurrent withdrawals, webhooks that are never lost, nightly reconciliation, and GitOps deploys to k3s." />
+  <title>Building a Double-Entry Ledger API That Survives Retries, Races and Crashes | Bui Hoang Ha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/styles.css?v=modern-web-2" />
+  <link rel="stylesheet" href="/styles/editorial.css?v=modern-web-3" />
+  <link rel="stylesheet" href="/styles/articles.css?v=modern-web-3" />
+  <link rel="canonical" href="https://portfolio.hadayxinchao.com/blog/ledger-api" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Hadayxinchao — Bui Hoang Ha" />
+  <meta property="og:title" content="Building a Double-Entry Ledger API That Survives Retries, Races and Crashes | Bui Hoang Ha" />
+  <meta property="og:description" content="Case study: a multi-currency double-entry ledger in Node.js, TypeScript and PostgreSQL. Idempotent postings, no overdrafts under 50 concurrent withdrawals, webhooks that are never lost, nightly reconciliation, and GitOps deploys to k3s." />
+  <meta property="og:url" content="https://portfolio.hadayxinchao.com/blog/ledger-api" />
+  <meta property="og:image" content="https://portfolio.hadayxinchao.com/images/profile.jpg" />
+  <meta property="og:image:alt" content="Bui Hoang Ha" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Building a Double-Entry Ledger API That Survives Retries, Races and Crashes | Bui Hoang Ha" />
+  <meta name="twitter:description" content="Case study: a multi-currency double-entry ledger in Node.js, TypeScript and PostgreSQL. Idempotent postings, no overdrafts under 50 concurrent withdrawals, webhooks that are never lost, nightly reconciliation, and GitOps deploys to k3s." />
+  <meta name="twitter:image" content="https://portfolio.hadayxinchao.com/images/profile.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://portfolio.hadayxinchao.com/blog/ledger-api", "headline": "Building a Double-Entry Ledger API That Survives Retries, Races and Crashes", "description": "Case study: a multi-currency double-entry ledger in Node.js, TypeScript and PostgreSQL. Idempotent postings, no overdrafts under 50 concurrent withdrawals, webhooks that are never lost, nightly reconciliation, and GitOps deploys to k3s.", "author": {"@type": "Person", "name": "Bui Hoang Ha", "alternateName": "Hadayxinchao", "url": "https://portfolio.hadayxinchao.com/", "sameAs": ["https://github.com/Hadayxinchao", "https://www.linkedin.com/in/hadayxinchao/"]}, "mainEntityOfPage": "https://portfolio.hadayxinchao.com/blog/ledger-api", "datePublished": "2026-12-11"}</script>
+  <script type="speculationrules">
+    {"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+  </script>
+</head>
+<body class="portfolio-page article-page">
+  <a class="skip-link" href="#article-content">Skip to article</a>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="header-brand" href="/#hero" aria-label="Bui Hoang Ha Homepage">
+          <div class="avatar-wrapper">
+            <img class="avatar-img" src="/images/avatar-96.webp" alt="Bui Hoang Ha Avatar" width="48" height="48" />
+
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Bui Hoang Ha</span>
+            <span class="brand-role">Backend & DevOps Engineer</span>
+          </div>
+        </a>
+
+        <div class="nav-container">
+          <nav>
+            <ul class="nav-links">
+              <li><a href="/#projects">Projects</a></li>
+              <li><a href="/#experience">Experience</a></li>
+              <li><a href="/#skills">Skills</a></li>
+              <li><a href="/#blog" aria-current="page">Articles</a></li>
+              <li><a href="/#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <!-- Theme Toggle Button -->
+            <button class="theme-toggle-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+              <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <button class="mobile-menu-btn" type="button" aria-label="Open mobile navigation" aria-expanded="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+        <main id="article-top" class="article-main">
+      <a class="article-back" href="/#blog">← All articles</a>
+      <article aria-labelledby="article-title">
+        <header class="article-heading">
+          <p class="eyebrow">Case study / Fintech backend</p>
+          <h1 id="article-title">Building a Double-Entry Ledger API That Survives Retries, Races and Crashes</h1>
+          <div class="article-meta"><span>By Bui Hoang Ha</span><time datetime="2026-12-11">11 Dec 2026</time><span>9 min read</span></div>
+        </header>
+        <div id="article-content" class="blog-content" tabindex="-1">
+          <p class="article-lede">Every payments, wallet or settlement product sits on a ledger. If that ledger is wrong, nothing else matters. I built a <strong>multi-currency, double-entry ledger API</strong> in Node.js, TypeScript and PostgreSQL and set it one rule: <strong>a client retry, two concurrent requests or a crashed process must never create, lose or double-count money.</strong> Each guarantee in it has a test that attacks it with concurrent requests, against a real database.</p>
+
+          <ul class="article-stats" aria-label="Results at a glance">
+            <li><strong>20 → 1</strong><span>identical concurrent requests, one posting</span></li>
+            <li><strong>50 → 10</strong><span>concurrent withdrawals, exactly the affordable ones</span></li>
+            <li><strong>0</strong><span>webhooks lost or sent twice</span></li>
+            <li><strong>40</strong><span>integration tests on real PostgreSQL</span></li>
+          </ul>
+
+          <p>The code, architecture decision records and deployment manifests are public: <a href="https://github.com/Hadayxinchao/ledger-api" target="_blank" rel="noopener noreferrer">github.com/Hadayxinchao/ledger-api</a>.</p>
+
+          <h2>The problem</h2>
+          <p>Most "wallet" code I have seen is a <code>balance</code> column and an <code>UPDATE balance = balance - 100</code>. It works in a demo. In production it breaks in four predictable ways:</p>
+          <ul>
+            <li><strong>Retries.</strong> The client times out and sends the payment again. Now it has been posted twice.</li>
+            <li><strong>Races.</strong> Two withdrawals both read a balance of 100, both decide it is enough, and the account goes to −100.</li>
+            <li><strong>Dual writes.</strong> The database commits, then the process dies before telling the partner. Or the partner is told, then the commit fails.</li>
+            <li><strong>No history.</strong> When the balance looks wrong, nothing explains how it got there.</li>
+          </ul>
+          <p>The service has accounts in any currency, transactions made of balanced entries, reversals, signed webhooks and a nightly reconciliation job. The interesting part is how each failure above is closed.</p>
+
+          <h2>Design: entries are the truth, balances are a cache</h2>
+          <p>Every transaction is a set of entries. Within each currency, debits must equal credits. A currency conversion is four entries through FX clearing accounts: USD balances on its own, EUR balances on its own.</p>
+          <p>Entries are <strong>append-only</strong>. Database triggers reject <code>UPDATE</code> and <code>DELETE</code>, so a mistake is corrected with a reversing transaction, never by editing history. Each account also keeps a cached <code>balance</code>, written in the same database transaction as its entries, so reading a balance is a primary-key lookup and not a <code>SUM</code> over years of rows.</p>
+          <p>Balancing is checked twice. The service validates the request first and returns a clear <code>422</code>. Then a <strong>deferred constraint trigger</strong> checks it again at <code>COMMIT</code>, so a future bug in the service, or someone writing SQL by hand, still cannot commit unbalanced books. Amounts are integers in minor units, sent as JSON strings. There are no floats, and nothing breaks past JavaScript's 2<sup>53</sup>.</p>
+
+          <h2>Retries: idempotency keys in the same transaction</h2>
+          <p><code>POST /transactions</code> requires an <code>Idempotency-Key</code>. The first statement of a posting is:</p>
+          <pre><code>INSERT INTO transactions (idempotency_key, request_hash, …)
+VALUES ($1, $2, …)
+ON CONFLICT (idempotency_key) DO NOTHING</code></pre>
+          <p>A second request with the same key waits on that insert until the first one commits or rolls back. Then it either returns the stored transaction with <code>200</code> and <code>Idempotent-Replayed: true</code>, or, if the body's SHA-256 hash is different, returns <code>409 idempotency_key_reused</code>. Reusing a key for a different payment is a client bug, and the API says so rather than silently returning the old result.</p>
+          <p>I kept the key in PostgreSQL rather than Redis on purpose. Keeping "key used" and "money moved" in one transaction makes them atomic. A Redis lock in front can disagree with the database after a crash. <strong>Test:</strong> 20 identical requests fired at once produce exactly one posting and one balance change.</p>
+
+          <h2>Races: row locks, always in the same order</h2>
+          <p>Before applying entries, the posting locks every account it touches with <code>SELECT … FOR UPDATE</code>, <strong>sorted by id</strong>. Concurrent requests for one wallet queue up instead of failing. Because every transaction takes its locks in the same global order, an A→B transfer and a B→A transfer can't each hold the lock the other needs, which is the usual cause of deadlocks. A <code>CHECK</code> constraint on the balance is the last line of defence, and the transaction helper retries <code>40P01</code> and <code>40001</code> errors a bounded number of times.</p>
+          <p>I chose this over <code>SERIALIZABLE</code> or optimistic version columns. On a hot wallet, those turn contention into a storm of aborted transactions and retries. Locks turn it into a short queue.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Concurrency test</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><td>50 concurrent withdrawals from a wallet that can afford 10</td><td><strong>Exactly 10 succeed</strong>, 40 get <code>422 insufficient_funds</code>, balance ends at 0</td></tr>
+                <tr><td>40 interleaved A→B and B→A transfers</td><td><strong>All succeed</strong>, no deadlock errors, totals conserved</td></tr>
+                <tr><td>10 concurrent reversals of one transaction</td><td><strong>1 succeeds</strong>, the other 9 are rejected; balance restored once</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>These tests are meant to fail. When I removed <code>FOR UPDATE</code> from the posting path, the withdrawal test broke straight away and the wallet overdrew. That is how I know the tests exercise the real mechanism and not a lucky schedule.</p>
+
+          <h2>Crashes: a transactional outbox for webhooks</h2>
+          <p>Partners need to know when money moves. Calling their URL inside the request is wrong in both directions: commit then crash, and they never hear about it; notify then fail to commit, and they hear about money that never moved.</p>
+          <p>Instead, the <code>transaction.posted</code> event is inserted into an <code>outbox_events</code> table <strong>in the same database transaction</strong> as the entries. It exists if and only if the posting does. A separate worker then:</p>
+          <ol>
+            <li><strong>Fans out</strong> each event into one delivery row per subscribed endpoint.</li>
+            <li><strong>Claims</strong> due deliveries with <code>FOR UPDATE SKIP LOCKED</code> and sets a short lease. Several workers can run side by side without picking the same row.</li>
+            <li><strong>Sends</strong> the HTTP request outside any database transaction, so a slow partner never holds a lock. If a worker dies mid-send, the lease expires and another worker picks the delivery up.</li>
+            <li><strong>Retries</strong> failures with exponential backoff and full jitter, from 5 seconds up to 6 hours. After 8 attempts the delivery is marked dead and can be retried from the API.</li>
+          </ol>
+          <p>Each request is signed (<code>t=&lt;unix&gt;,v1=&lt;HMAC-SHA256&gt;</code>), and carries an event id that stays the same on every retry, so receivers can verify it and de-duplicate. <strong>Test:</strong> 4 workers racing over 30 events make exactly 30 deliveries, and a delivery whose lease expired is sent again.</p>
+
+          <h2>Drift: reconciliation every night</h2>
+          <p>Keeping a cached balance next to the entries means there are two copies of the truth. I accept that, as long as drift can't go unnoticed. A Kubernetes CronJob runs every night in a read-only <code>REPEATABLE READ</code> snapshot. It compares each cached balance with the sum of its entries and checks that every currency's trial balance is zero. Each run is stored. A mismatch makes the job exit non-zero, fires an alert and emits a <code>reconciliation.failed</code> webhook. In the test, I tamper with one balance directly in SQL, and the run catches it.</p>
+
+          <h2>Running it like a real service</h2>
+          <p>A correct ledger that nobody can deploy or observe is still a liability. So the project includes the operational side:</p>
+          <ul>
+            <li><strong>Container:</strong> a multi-stage Docker image of 89 MB, running as a non-root user under <code>tini</code>, with graceful shutdown in the API and the worker.</li>
+            <li><strong>Edge:</strong> Nginx in front with request ids and JSON access logs. Writes are rate-limited separately from reads.</li>
+            <li><strong>CI:</strong> GitHub Actions runs the typecheck and the 40 tests against PostgreSQL. It validates the Kubernetes manifests with <code>kubeconform</code> and pushes the image to GHCR. Then it <strong>commits the new image tag to Git</strong>; it never touches the cluster.</li>
+            <li><strong>Deploy:</strong> k3s with an Argo CD app-of-apps. Migrations run as a PreSync hook, so a failed migration stops the rollout. Pods follow the <code>restricted</code> Pod Security Standard, and NetworkPolicies let only the ingress reach the API and only Prometheus reach the metrics port.</li>
+            <li><strong>Observability:</strong> Prometheus metrics with bounded labels, a Grafana dashboard, Loki logs through Alloy, six alerts (reconciliation, nightly job, 5xx rate, p99 posting latency, outbox backlog, dead webhooks), and Sentry with request bodies and headers never sent.</li>
+            <li><strong>AI access, read-only:</strong> an MCP server lets an assistant like Claude answer "why did this wallet drop yesterday?" from real data. It has six read tools and no tool that moves money.</li>
+          </ul>
+
+          <h3>The end-to-end run</h3>
+          <p>Unit tests can't see a Docker or Nginx misconfiguration, so I ran the full Compose stack (PostgreSQL, migrations, API, worker, Nginx) and drove it from outside:</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><td>Post, then replay with the same key</td><td><code>201</code>, then <code>200</code> with <code>Idempotent-Replayed: true</code>; balance counted once</td></tr>
+                <tr><td>Webhooks to a separate receiver container</td><td><strong>22 of 22</strong> delivered and signed, outbox drained to 0</td></tr>
+                <tr><td>80 parallel writes through Nginx</td><td>21 accepted, <strong>59 × <code>429</code></strong>; reads in the same second still <code>200</code></td></tr>
+                <tr><td><code>/metrics</code> through Nginx</td><td><code>404</code>, served only on the internal port</td></tr>
+                <tr><td>Reconciliation job</td><td>Exit code 0, trial balance 10,021 = 10,021</td></tr>
+                <tr><td>Stopping the worker</td><td>Finishes the current cycle and stops in under a second</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>It found one real problem: three Compose services building the same image tag raced each other and the build failed. Now one service builds it and the others reuse it.</p>
+
+          <h2>What I would do next</h2>
+          <p>I'd rather list the limits than have a reviewer find them:</p>
+          <ul>
+            <li><strong>SSRF.</strong> Webhook URLs aren't yet checked against private address ranges. That has to be fixed before untrusted users can register endpoints.</li>
+            <li><strong>Hot accounts.</strong> A single platform-wide fee account serialises on its row lock. If it becomes the bottleneck, shard it into sub-accounts or batch its postings.</li>
+            <li><strong>Auth.</strong> API keys are static bearer tokens. Per-client keys with scopes, or mTLS, come next.</li>
+            <li><strong>Ordering.</strong> Webhooks are at-least-once and not ordered per endpoint. Receivers must de-duplicate on the event id.</li>
+            <li><strong>Live cluster.</strong> The k3s and Argo CD manifests pass <code>kubeconform</code> in CI but haven't run on a live cluster yet.</li>
+          </ul>
+          <p>Each design choice above has a short decision record in the repo, with the options I rejected and why: <a href="https://github.com/Hadayxinchao/ledger-api/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">docs/adr</a>.</p>
+
+          <h2>Building something that moves money?</h2>
+          <p>If you're building a wallet, marketplace payouts, credits or any balance that must add up, I can help with:</p>
+          <ul>
+            <li>A ledger or payments backend that stays correct under retries and concurrency.</li>
+            <li>Webhooks and integrations that don't lose events.</li>
+            <li>An audit of existing balance logic for race conditions and double posting.</li>
+            <li>Docker, CI and Kubernetes setup with monitoring your team can run.</li>
+          </ul>
+          <p><a href="/#contact">Get in touch</a>.</p>
+        </div>
+      </article>
+      <nav class="article-pagination" aria-label="More articles"><a href="/blog/rails-legacy-rescue"><span class="eyebrow">Previous article</span><strong>Rescuing a Legacy Rails App: From Rails 5.0 to 8.1</strong><span aria-hidden="true">↗</span></a></nav>
+    </main>
+    <footer class="site-footer">
+      <div>
+        © 2026 Bui Hoang Ha · Made with intention.
+      </div>
+      <div>
+        Ho Chi Minh City, Vietnam · <a href="#article-top">Back to top ↑</a>
+      </div>
+    </footer>
+  </div>
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top" title="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+  <script src="/scripts/main.js?v=modern-web-2"></script>
+</body>
+</html>
