@@ -11,7 +11,7 @@
       if (t === 'light' || t === 'dark') document.querySelector('meta[name="color-scheme"]').content = t;
     } catch (e) {}
   </script>
-  <meta name="description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1. 167 vulnerabilities to 0, five real bugs fixed, CSV export 22× faster." />
+  <meta name="description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1 (167 vulnerabilities to 0, CSV export 22× faster), then adding invoicing, a live timer, an API, AI-assisted entry and production operations." />
   <title>Rescuing a Legacy Rails App: Rails 5.0 to 8.1, 22× Faster | Bui Hoang Ha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,15 +24,15 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Hadayxinchao — Bui Hoang Ha" />
   <meta property="og:title" content="Rescuing a Legacy Rails App: Rails 5.0 to 8.1, 22× Faster | Bui Hoang Ha" />
-  <meta property="og:description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1. 167 vulnerabilities to 0, five real bugs fixed, CSV export 22× faster." />
+  <meta property="og:description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1 (167 vulnerabilities to 0, CSV export 22× faster), then adding invoicing, a live timer, an API, AI-assisted entry and production operations." />
   <meta property="og:url" content="https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue" />
   <meta property="og:image" content="https://portfolio.hadayxinchao.com/images/profile.jpg" />
   <meta property="og:image:alt" content="Bui Hoang Ha" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Rescuing a Legacy Rails App: Rails 5.0 to 8.1, 22× Faster | Bui Hoang Ha" />
-  <meta name="twitter:description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1. 167 vulnerabilities to 0, five real bugs fixed, CSV export 22× faster." />
+  <meta name="twitter:description" content="Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1 (167 vulnerabilities to 0, CSV export 22× faster), then adding invoicing, a live timer, an API, AI-assisted entry and production operations." />
   <meta name="twitter:image" content="https://portfolio.hadayxinchao.com/images/profile.jpg" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue", "headline": "Rescuing a Legacy Rails App: From Rails 5.0 to 8.1, One Hop at a Time", "description": "Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1. 167 vulnerabilities to 0, five real bugs fixed, CSV export 22× faster.", "author": {"@type": "Person", "name": "Bui Hoang Ha", "alternateName": "Hadayxinchao", "url": "https://portfolio.hadayxinchao.com/", "sameAs": ["https://github.com/Hadayxinchao", "https://www.linkedin.com/in/hadayxinchao/"]}, "mainEntityOfPage": "https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue", "datePublished": "2026-11-24"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue", "headline": "Rescuing a Legacy Rails App: From Rails 5.0 to 8.1, One Hop at a Time", "description": "Case study: upgrading an abandoned multi-tenant Rails SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1 (167 vulnerabilities to 0, CSV export 22× faster), then adding invoicing, a live timer, an API, AI-assisted entry and production operations.", "author": {"@type": "Person", "name": "Bui Hoang Ha", "alternateName": "Hadayxinchao", "url": "https://portfolio.hadayxinchao.com/", "sameAs": ["https://github.com/Hadayxinchao", "https://www.linkedin.com/in/hadayxinchao/"]}, "mainEntityOfPage": "https://portfolio.hadayxinchao.com/blog/rails-legacy-rescue", "datePublished": "2026-11-24", "dateModified": "2026-12-12"}</script>
   <script type="speculationrules">
     {"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
   </script>
@@ -101,10 +101,11 @@
         <header class="article-heading">
           <p class="eyebrow">Case study / Ruby on Rails</p>
           <h1 id="article-title">Rescuing a Legacy Rails App: From Rails 5.0 to 8.1, One Hop at a Time</h1>
-          <div class="article-meta"><span>By Bui Hoang Ha</span><time datetime="2026-11-24">24 Nov 2026</time><span>10 min read</span></div>
+          <div class="article-meta"><span>By Bui Hoang Ha</span><time datetime="2026-11-24">24 Nov 2026</time><span>Updated <time datetime="2026-12-12">12 Dec 2026</time></span><span>16 min read</span></div>
         </header>
         <div id="article-content" class="blog-content" tabindex="-1">
           <p class="article-lede">I took an abandoned, multi-tenant Rails SaaS app from <strong>Ruby 2.4 / Rails 5.0</strong>, both end-of-life for years, to <strong>Ruby 3.4 / Rails 8.1</strong>, one version at a time. Each step had green tests and a git tag. Along the way I found five real bugs, including one that let any user wipe an account's data with a single URL. The slowest page went from 38 seconds to 1.7.</p>
+          <p>Then, in a second phase, I added what a client usually asks for next: invoicing, a live timer, budget alerts, a REST API with webhooks and Slack, a command-line client, AI-assisted time entry, and the operations to run it for real. <a href="#phase-2">Jump to phase 2</a>.</p>
 
           <ul class="article-stats" aria-label="Results at a glance">
             <li><strong>167 → 0</strong><span>known gem vulnerabilities</span></li>
@@ -254,7 +255,7 @@ GET /reports?entry_filter[update_all]=value=0   # → Hour.update_all("value=0")
             <li><strong>Propshaft and importmap.</strong> Sprockets is still supported on Rails 8. Moving would mean replacing six jQuery plugins, with no benefit to users.</li>
           </ul>
 
-          <h2>Result</h2>
+          <h2>Phase 1 result</h2>
           <div class="table-scroll">
             <table>
               <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
@@ -271,13 +272,84 @@ GET /reports?entry_filter[update_all]=value=0   # → Hour.update_all("value=0")
           </div>
           <p>The full hop-by-hop log is in <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/blob/main/docs/case-study/UPGRADE_LOG.md" target="_blank" rel="noopener noreferrer">UPGRADE_LOG.md</a>, and the benchmark method and raw JSON are in <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/main/docs/case-study/final" target="_blank" rel="noopener noreferrer">docs/case-study/final</a>.</p>
 
+          <h2 id="phase-2">Phase 2: from upgraded to useful</h2>
+          <p>An upgrade makes an app safe to keep running. It doesn't make it competitive. So I gave myself the follow-up brief a client would: add the features today's time trackers have, then make it deployable and observable. I kept the phase 1 method: small steps, green specs, a git tag per step, and every finding written down in the <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/blob/main/docs/phase-2/LOG.md" target="_blank" rel="noopener noreferrer">phase 2 log</a>.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Step</th><th scope="col">What it added</th></tr></thead>
+              <tbody>
+                <tr><td><a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/phase2/1-invoicing" target="_blank" rel="noopener noreferrer">1. Invoicing</a></td><td>Rates per project, invoices built from billable entries, PDF, draft → sent → paid / void, invoiced entries locked</td></tr>
+                <tr><td><a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/phase2/2-timer" target="_blank" rel="noopener noreferrer">2. Timer and Hotwire</a></td><td>A server-side running timer, quarter-hour entries, a live activity feed over Solid Cable, inline editing with Turbo Streams</td></tr>
+                <tr><td><a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/phase2/3-budget-alerts" target="_blank" rel="noopener noreferrer">3. Budget alerts</a></td><td>Budgets in money as well as hours, and an email at 80% and 100%, sent exactly once</td></tr>
+                <tr><td><a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/phase2/4-api" target="_blank" rel="noopener noreferrer">4. API and integrations</a></td><td>REST API with personal tokens and an OpenAPI document, signed webhooks, a Slack <code>/hours</code> command, and a <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/main/cli" target="_blank" rel="noopener noreferrer">command-line client</a></td></tr>
+                <tr><td><a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/phase2/5-ai" target="_blank" rel="noopener noreferrer">5. AI assistance</a></td><td>"2h yesterday on the booking app #backend" becomes entries to review; drafts of client updates</td></tr>
+                <tr><td><a href="https://github.com/Hadayxinchao/hours-rails-upgrade/tree/phase2/6-ops" target="_blank" rel="noopener noreferrer">6. Operations</a></td><td>Kamal deploy, health check, error tracking, OpenTelemetry tracing, backups with a weekly restore drill</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>As in phase 1, the features themselves were the predictable part. Here are the things that specs alone would not have caught.</p>
+
+          <h3>Invoice numbers under a race</h3>
+          <p>Money is stored as integer cents with a currency per client, never as floats. Invoice numbers (<code>2026-0001</code>) are allocated under a transaction-scoped Postgres advisory lock, with a unique index as a backstop. To prove that the lock matters, a spec creates four invoices in parallel threads, each on its own database connection, released at the same moment. With the lock, all four get distinct numbers. With the lock commented out, the same spec fails in 2 of 3 runs with a unique violation, so the test really exercises the race.</p>
+          <p>Locking invoiced entries surfaced an old bug: the delete action ignored the return value of <code>destroy</code>. Nothing had ever blocked a delete before. With locking, it would have shown "deleted" while keeping the entry.</p>
+
+          <h3>Multi-tenancy keeps finding new doors</h3>
+          <p>Every new entry point was a new way to end up in the wrong account's schema:</p>
+          <ul>
+            <li><strong>WebSockets</strong> connect outside any controller, so no tenant is selected yet. Loading the user there finds nobody, or <em>another account's</em> user with the same id. The connection now resolves the account from the subdomain first.</li>
+            <li><strong>Live-feed broadcasts</strong> render in a background job, and Turbo's built-in job doesn't know about tenants. The spec puts a user named "Mallory" with the same id in the wrong schema and checks that the feed says "Alice".</li>
+            <li><strong>API tokens and Slack</strong>: a token from one account is rejected on another account's address, and Slack link codes are signed, expire, and work on one account only.</li>
+            <li><strong>Deploys</strong>: the Docker entrypoint ran <code>db:prepare</code>, which migrates the public schema only. Tenant schemas were never migrated, so any new table was missing for existing accounts. The specs couldn't see it, because they create each tenant fresh. A 500 on the demo's existing database showed it.</li>
+          </ul>
+
+          <h3>Exactly-once emails without locks</h3>
+          <p>Budget alerts must go out once per threshold, even when two entries are saved at the same moment and two checks run in parallel. Each check inserts its threshold with <code>INSERT … ON CONFLICT DO NOTHING RETURNING</code>, and only the check that actually inserted the row sends the email. If usage drops back below the threshold, the alert is re-armed.</p>
+
+          <h3>An API that can't drift from its documentation</h3>
+          <p>Every API response in the request specs is validated against the <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/blob/main/docs/api/openapi.yaml" target="_blank" rel="noopener noreferrer">OpenAPI document</a>, and a spec fails if a route is undocumented or a documented path doesn't exist. That still missed one thing: <code>.dockerignore</code> excluded <code>docs/</code>, so the production image served a 500 instead of the document. Calling it on the running demo found it.</p>
+          <p>Webhooks needed the most care. A webhook URL is user input that the server will request, which is server-side request forgery by design. The guard requires HTTPS and refuses private, loopback, link-local and cloud-metadata addresses, including their IPv6 forms. It refuses if <em>any</em> DNS answer is private. It then connects to the IP address it checked, so a second DNS answer can't redirect the request after the check.</p>
+
+          <h3>AI where it saves time, not where it decides</h3>
+          <p>Two features use the Claude API, and both keep a person in charge:</p>
+          <ul>
+            <li><strong>Natural-language entry.</strong> Nothing is saved until the user reviews the rows and clicks Save. The model must answer with project ids from the account's own list, or <code>0</code> when it isn't sure. The server checks every value again, and any row it can't resolve is highlighted and left unticked.</li>
+            <li><strong>Client update drafts.</strong> The totals are computed by the app, not by the model. The request carries project names, dates and work descriptions, but no user names or emails, and a spec checks this.</li>
+          </ul>
+          <p>Every call is logged with its token usage, each user has a daily limit, and without an API key the features simply don't appear.</p>
+          <p>This step also had the phase's most instructive bug, found one step later. The app ends every request after 5 seconds (<code>Rack::Timeout</code>), and a model call usually takes longer. The specs don't run rack-timeout, and my local check used a stand-in endpoint that answered in 1.2 seconds. So in production, most AI requests would have been cut off. They now run in a background job, and the page polls for the result. With a stand-in that takes 8 seconds, the page now answers in 99 ms and shows the suggestions when the job finishes.</p>
+
+          <h3>Running it for real</h3>
+          <ul>
+            <li><strong>Deploy with Kamal, behind a Cloudflare Tunnel.</strong> Every account is a subdomain. Kamal's automatic HTTPS needs one fixed host, and Let's Encrypt can't issue wildcard certificates over HTTP. So TLS ends at Cloudflare, and the server only needs SSH open. Deploys move traffic only when the new version answers <code>/up</code>.</li>
+            <li><strong>Error tracking without personal data.</strong> Sentry or a self-hosted GlitchTip receives each error with the account, a numeric user id, the request id and the release. A spec triggers a real crash and checks that the event carries no email or IP address.</li>
+            <li><strong>Traces that are worth reading.</strong> With OpenTelemetry on, most traces were noise: Solid Queue and Solid Cable poll Postgres every second. A small sampler keeps only traces that start with a request or a job.</li>
+            <li><strong>Backups that are known to restore.</strong> Every night, <code>pg_dump</code> uploads to an S3-compatible bucket, together with a manifest of every table's row count. The counts come from the <em>same database snapshot</em> as the dump, so they match exactly even on a busy app. Every week, the newest backup is restored into a scratch database and each table's row count is compared with the manifest. On the demo, that was 46 tables and 1,660 rows, matched in 1.1 seconds.</li>
+          </ul>
+          <p>Procedures are in the <a href="https://github.com/Hadayxinchao/hours-rails-upgrade/blob/main/docs/ops/RUNBOOK.md" target="_blank" rel="noopener noreferrer">operations runbook</a>. Two things remain untested in a real environment. The Kamal deploy has been validated, but not run against a real server and tunnel. The AI features were tested against a stand-in for the Claude API, not against the model itself.</p>
+
+          <h3>Phase 2 result</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col"></th><th scope="col">After phase 1</th><th scope="col">After phase 2</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Specs</th><td class="num">298</td><td class="num"><strong>470</strong>, 0 failures</td></tr>
+                <tr><th scope="row">Known vulnerabilities, Brakeman warnings</th><td>0, 0</td><td><strong>0, 0</strong> (including two critical advisories published during the work, patched)</td></tr>
+                <tr><th scope="row">Ways in</th><td>Web</td><td><strong>Web, REST API, webhooks, Slack, CLI</strong></td></tr>
+                <tr><th scope="row">Real-time</th><td>None</td><td><strong>Running timer, live feed (Hotwire, Solid Cable)</strong></td></tr>
+                <tr><th scope="row">Operations</th><td>Docker image, CI</td><td><strong>Kamal deploy, health check, error tracking, tracing, tested backups</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The lesson from phase 1 held up: <strong>run the real thing.</strong> The missing tenant migrations, the 500 on the OpenAPI document, the AI timeout and the noisy traces all passed every spec. They showed up only on the production image, with production settings.</p>
+
           <h2>Have an app like this?</h2>
           <p>If your Rails app is stuck on an old version, I can help with:</p>
           <ul>
             <li>An audit and an upgrade plan.</li>
             <li>A version-by-version upgrade, with green tests at every step.</li>
             <li>Performance fixes backed by measurements.</li>
-            <li>A Docker and CI setup your team can keep running.</li>
+            <li>New features on top of an old codebase: billing, APIs and integrations, and AI where it actually saves time.</li>
+            <li>A deploy, monitoring and backup setup your team can keep running.</li>
           </ul>
           <p>Every step is tagged, so you can stop at any point and still have a working app. <a href="/#contact">Get in touch</a>.</p>
         </div>
