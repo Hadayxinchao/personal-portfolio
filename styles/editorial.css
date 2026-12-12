@@ -83,6 +83,13 @@
 .portfolio-page .tech-tag { background: var(--badge-bg); border: 0; border-radius: 3px; padding: .2rem .5rem; font-size: .8125rem; color: var(--badge-text); }
 .portfolio-page .project-action-link { font-size: .9375rem; text-underline-offset: 4px; }
 .portfolio-page .project-action-link:hover { text-decoration: underline; text-decoration-thickness: 2px; color: var(--accent-hover); }
+/* The whole card opens its main link (stretched link, as in Articles); the repo icon stays its own link above it. */
+.portfolio-page .project-action-link::after { content: ""; position: absolute; inset: 0; }
+.portfolio-page .project-action-link:focus-visible { outline: none; }
+.portfolio-page .project-card:has(.project-action-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 6px; }
+.portfolio-page a.project-icon-link { position: relative; z-index: 1; }
+.portfolio-page .project-card:has(.project-action-link):hover .project-title { color: var(--accent); }
+.portfolio-page .project-card:hover .project-action-link { text-decoration: underline; text-decoration-thickness: 2px; color: var(--accent-hover); }
 
 .portfolio-page #experience { display: grid; grid-template-columns: 280px 1fr; grid-template-rows: auto 1fr; column-gap: 50px; }
 .portfolio-page #experience .section-kicker { grid-column: 1; }
