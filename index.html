@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/styles.css?v=ui-refresh-3" />
-  <link rel="stylesheet" href="/styles/editorial.css?v=ui-refresh-4" />
+  <link rel="stylesheet" href="/styles/styles.css?v=ui-refresh-5" />
+  <link rel="stylesheet" href="/styles/editorial.css?v=ui-refresh-5" />
   <link rel="canonical" href="https://portfolio.hadayxinchao.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="website" />
@@ -58,7 +58,7 @@
         </a>
 
         <div class="nav-container">
-          <nav>
+          <nav aria-label="Primary">
             <ul class="nav-links">
               <li><a href="#projects">Projects</a></li>
               <li><a href="#experience">Experience</a></li>
@@ -71,7 +71,7 @@
           <div class="header-actions">
             <!-- Theme Toggle Button -->
             <button class="theme-toggle-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
-              <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="5"></circle>
                 <line x1="12" y1="1" x2="12" y2="3"></line>
                 <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -82,14 +82,14 @@
                 <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
               </svg>
-              <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
               </svg>
             </button>
 
             <!-- Mobile Hamburger Menu Button -->
             <button class="mobile-menu-btn" type="button" aria-label="Open mobile navigation" aria-expanded="false">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -105,20 +105,16 @@
         <!-- Hero Section -->
         <section id="hero" tabindex="-1" class="card-section">
           <div class="hero-wrapper">
-            <div class="hero-pill">
-              <span class="hero-pill-dot"></span>
-              DevOps · AWS · Backend Engineering
-            </div>
 
             <p class="eyebrow">BUI HOANG HA / DEVOPS & BACKEND ENGINEER</p>
             <h1 class="hero-title">From code to cloud.<br><em>Built to keep running.</em></h1>
-            <p class="hero-subtitle">I build backend services and the workflows that keep them running.<br>Focused on AWS, deployment automation, and reliable operations.</p>
+            <p class="hero-subtitle">I build backend services and the workflows that keep them running. Focused on AWS, deployment automation, and reliable operations.</p>
             <p class="hero-description">I’m Bui Hoang Ha, also known online as Hadayxinchao. With 3+ years in backend engineering, I’m now focused on DevOps: containerized deployments, CI/CD, monitoring, and recovery workflows. My Rails and Django experience helps me connect application needs with cloud operations.</p>
             <!-- Action CTAs -->
             <div class="hero-actions">
               <a href="#contact" class="btn btn-primary">
                 Get in Touch
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
@@ -127,7 +123,7 @@
                 View Projects
               </a>
               <button class="btn btn-copy-email" type="button" data-email="smithmerch2301@gmail.com" title="Copy email address">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
@@ -166,21 +162,21 @@
             <!-- Social Links & Details Pill Bar -->
             <div class="hero-socials">
               <a href="https://github.com/Hadayxinchao" target="_blank" rel="noopener noreferrer" class="social-pill">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                 </svg>
                 GitHub
               </a>
 
               <a href="https://linkedin.com/in/hadayxinchao" target="_blank" rel="noopener noreferrer" class="social-pill">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                 </svg>
                 LinkedIn
               </a>
 
               <a href="mailto:smithmerch2301@gmail.com" class="social-pill">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                   <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
@@ -188,16 +184,17 @@
               </a>
 
               <span class="info-pill">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
                 Ho Chi Minh City, Vietnam
               </span>
 
-              <span class="info-pill">
-                📞 +84 981-604-006
-              </span>
+              <a href="tel:+84981604006" class="social-pill">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                +84 981-604-006
+              </a>
             </div>
           </div>
         </section>
@@ -220,7 +217,7 @@
                 <p class="project-description">Built backend workflows for organizations, enrollment, learning paths, rewards, and marketing. Contributions include permission-based access, private HLS delivery, asynchronous analytics, and transcript and vector-retrieval foundations for future RAG capabilities.</p>
               </div>
               <div>
-                <a class="project-action-link" href="/blog/building-backends-at-the-umdenken">Read about my work at The Umdenken ↗</a>
+                <a class="project-action-link" href="/blog/building-backends-at-the-umdenken">Read the write-up <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                 <div class="project-tech-bar"><span class="tech-tag">Rails</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">AWS</span><span class="tech-tag">Sidekiq</span><span class="tech-tag">Elasticsearch</span></div>
               </div>
             </article>
@@ -236,7 +233,7 @@
                 <p class="project-description">Developed APIs for articles, classes, media, and events. Implemented capacity-aware registration, waitlists, payment-status tracking, and asynchronous email with retries, alongside Docker and GitHub Actions deployments to AWS ECS/Fargate.</p>
               </div>
               <div>
-                <a class="project-action-link" href="/blog/building-backends-at-the-umdenken">Read about my work at The Umdenken ↗</a>
+                <a class="project-action-link" href="/blog/building-backends-at-the-umdenken">Read the write-up <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                 <div class="project-tech-bar"><span class="tech-tag">Django / DRF</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">ECS / Fargate</span><span class="tech-tag">GitHub Actions</span></div>
               </div>
             </article>
@@ -248,7 +245,7 @@
                 <div class="project-header-row">
                   <span class="project-badge">Rails Upgrade &amp; Performance</span>
                   <a href="https://github.com/Hadayxinchao/hours-rails-upgrade" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="Open the Rails upgrade repository on GitHub">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="7" y1="17" x2="17" y2="7"></line>
                       <polyline points="7 7 17 7 17 17"></polyline>
                     </svg>
@@ -258,13 +255,7 @@
                 <p class="project-description">Upgraded an abandoned multi-tenant SaaS from Ruby 2.4 / Rails 5.0 to Ruby 3.4 / Rails 8.1, one tagged version at a time with green tests. Known vulnerabilities went from 167 to 0. I fixed five real bugs, including a one-URL data wipe, and made the slowest page 22× faster by finding N+1 queries hidden by the query cache.</p>
               </div>
               <div>
-                <a class="project-action-link" href="/blog/rails-legacy-rescue">
-                  Read the case study
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
+                <a class="project-action-link" href="/blog/rails-legacy-rescue">Read the case study <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                 <div class="project-tech-bar"><span class="tech-tag">Rails 8</span><span class="tech-tag">Ruby 3.4</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Solid Queue</span><span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span></div>
               </div>
             </article>
@@ -276,7 +267,7 @@
                 <div class="project-header-row">
                   <span class="project-badge">Payments Backend &amp; DevOps</span>
                   <a href="https://github.com/Hadayxinchao/ledger-api" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="Open the Ledger API repository on GitHub">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="7" y1="17" x2="17" y2="7"></line>
                       <polyline points="7 7 17 7 17 17"></polyline>
                     </svg>
@@ -286,13 +277,7 @@
                 <p class="project-description">A multi-currency ledger where retries, races and crashes can't create or lose money: idempotency keys, row locks in id order, append-only entries and a transactional outbox for signed webhooks. 50 concurrent withdrawals from a wallet that can afford 10 give exactly 10 successes. Ships with CI, GitOps to k3s and Prometheus alerts.</p>
               </div>
               <div>
-                <a class="project-action-link" href="/blog/ledger-api">
-                  Read the case study
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
+                <a class="project-action-link" href="/blog/ledger-api">Read the case study <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                 <div class="project-tech-bar"><span class="tech-tag">Node.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Docker</span><span class="tech-tag">k3s / Argo CD</span><span class="tech-tag">Prometheus</span></div>
               </div>
             </article>
@@ -303,12 +288,6 @@
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">MLOps & Cloud</span>
-                  <a href="/blog/mlops-image-classifier" class="project-icon-link" aria-label="Open MLOps project blog" target="_blank">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </a>
                 </div>
                 <h3 class="project-title">MLOps Image Classifier</h3>
                 <p class="project-description">
@@ -316,18 +295,12 @@
                 </p>
               </div>
               <div>
-                <a class="project-action-link" href="/blog/mlops-image-classifier" target="_blank">
-                  Read Case Study Blog
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
+                <a class="project-action-link" href="/blog/mlops-image-classifier">Read the case study <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                 <div class="project-tech-bar">
-                  <span class="tech-tag"><span class="tech-dot tech-python"></span>Python</span>
-                  <span class="tech-tag"><span class="tech-dot tech-docker"></span>Docker</span>
-                  <span class="tech-tag"><span class="tech-dot tech-aws"></span>AWS S3</span>
-                  <span class="tech-tag"><span class="tech-dot tech-ml"></span>DVC / CML</span>
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Docker</span>
+                  <span class="tech-tag">AWS S3</span>
+                  <span class="tech-tag">DVC / CML</span>
                 </div>
               </div>
             </article>
@@ -339,7 +312,7 @@
                 <div class="project-header-row">
                   <span class="project-badge">Rails 8 & Security</span>
                   <a href="https://github.com/Hadayxinchao/password-manager" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="Open Password Manager GitHub repository">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="7" y1="17" x2="17" y2="7"></line>
                       <polyline points="7 7 17 7 17 17"></polyline>
                     </svg>
@@ -351,18 +324,12 @@
                 </p>
               </div>
               <div>
-                <a class="project-action-link" href="https://github.com/Hadayxinchao/password-manager" target="_blank" rel="noopener noreferrer">
-                  View GitHub Repository
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
+                <a class="project-action-link" href="https://github.com/Hadayxinchao/password-manager" target="_blank" rel="noopener noreferrer">View on GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
                 <div class="project-tech-bar">
-                  <span class="tech-tag"><span class="tech-dot tech-rails"></span>Rails 8</span>
-                  <span class="tech-tag"><span class="tech-dot tech-javascript"></span>Hotwire</span>
-                  <span class="tech-tag"><span class="tech-dot tech-css"></span>Chrome Extension</span>
-                  <span class="tech-tag"><span class="tech-dot tech-postgresql"></span>AR Encryption</span>
+                  <span class="tech-tag">Rails 8</span>
+                  <span class="tech-tag">Hotwire</span>
+                  <span class="tech-tag">Chrome Extension</span>
+                  <span class="tech-tag">AR Encryption</span>
                 </div>
               </div>
             </article>
@@ -373,11 +340,6 @@
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">Fullstack & WebSockets</span>
-                  <div class="project-icon-link">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                  </div>
                 </div>
                 <h3 class="project-title">Social Network Platform</h3>
                 <p class="project-description">
@@ -386,10 +348,10 @@
               </div>
               <div>
                 <div class="project-tech-bar">
-                  <span class="tech-tag"><span class="tech-dot tech-rails"></span>Rails</span>
-                  <span class="tech-tag"><span class="tech-dot tech-javascript"></span>Action Cable</span>
-                  <span class="tech-tag"><span class="tech-dot tech-postgresql"></span>PostgreSQL</span>
-                  <span class="tech-tag"><span class="tech-dot tech-css"></span>RSpec</span>
+                  <span class="tech-tag">Rails</span>
+                  <span class="tech-tag">Action Cable</span>
+                  <span class="tech-tag">PostgreSQL</span>
+                  <span class="tech-tag">RSpec</span>
                 </div>
               </div>
             </article>
@@ -400,12 +362,6 @@
               <div>
                 <div class="project-header-row">
                   <span class="project-badge">Distributed & Async</span>
-                  <div class="project-icon-link">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                    </svg>
-                  </div>
                 </div>
                 <h3 class="project-title">Ticket Booking System</h3>
                 <p class="project-description">
@@ -414,10 +370,10 @@
               </div>
               <div>
                 <div class="project-tech-bar">
-                  <span class="tech-tag"><span class="tech-dot tech-rails"></span>Rails</span>
-                  <span class="tech-tag"><span class="tech-dot tech-javascript"></span>Sidekiq</span>
-                  <span class="tech-tag"><span class="tech-dot tech-postgresql"></span>Redis</span>
-                  <span class="tech-tag"><span class="tech-dot tech-docker"></span>Docker</span>
+                  <span class="tech-tag">Rails</span>
+                  <span class="tech-tag">Sidekiq</span>
+                  <span class="tech-tag">Redis</span>
+                  <span class="tech-tag">Docker</span>
                 </div>
               </div>
             </article>
@@ -471,11 +427,11 @@
                 <li>Investigated performance bottlenecks and resolved production issues across backend services.</li>
               </ul>
               <div class="timeline-tags">
-                <span class="tech-tag"><span class="tech-dot tech-rails"></span>Ruby on Rails</span>
-                <span class="tech-tag"><span class="tech-dot tech-ml"></span>OpenAI / RAG</span>
-                <span class="tech-tag"><span class="tech-dot tech-postgresql"></span>PostgreSQL</span>
-                <span class="tech-tag"><span class="tech-dot tech-javascript"></span>Redis / Sidekiq</span>
-                <span class="tech-tag"><span class="tech-dot tech-docker"></span>Docker</span>
+                <span class="tech-tag">Ruby on Rails</span>
+                <span class="tech-tag">OpenAI / RAG</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">Redis / Sidekiq</span>
+                <span class="tech-tag">Docker</span>
               </div>
             </div>
 
@@ -530,7 +486,7 @@
           <div class="skills-grid">
             <div class="skill-category">
               <h4>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
@@ -548,7 +504,7 @@
 
             <div class="skill-category">
               <h4>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                   <line x1="8" y1="21" x2="16" y2="21"></line>
                   <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -569,7 +525,7 @@
 
             <div class="skill-category">
               <h4>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="3"></circle>
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                 </svg>
@@ -587,7 +543,7 @@
 
             <div class="skill-category">
               <h4>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
                   <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
                   <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
@@ -755,32 +711,32 @@
         <!-- Contact Section -->
         <section id="contact" tabindex="-1">
           <div class="contact-card">
-            <h2>Good systems start<br>with a conversation.</h2>
+            <h2>Good systems start with a conversation.</h2>
             <p>
               I enjoy exchanging ideas about backend architecture, cloud operations, and AI integration. If you're working through an interesting engineering problem or sharing lessons from a project, let's connect.
             </p>
             <div class="contact-links">
               <button type="button" class="contact-link-btn" data-open-email-dialog aria-haspopup="dialog" aria-controls="email-dialog">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                   <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
                 Send Email
               </button>
               <a href="https://linkedin.com/in/hadayxinchao" target="_blank" rel="noopener noreferrer" class="contact-link-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                 </svg>
                 LinkedIn
               </a>
               <a href="https://github.com/Hadayxinchao" target="_blank" rel="noopener noreferrer" class="contact-link-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                 </svg>
                 GitHub
               </a>
               <button class="contact-link-btn btn-copy-email" type="button" data-email="smithmerch2301@gmail.com" title="Copy email">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
@@ -805,7 +761,7 @@
 
   <!-- Scroll to Top Floating Button -->
   <button class="scroll-top-btn" type="button" aria-label="Scroll to top" title="Scroll to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
@@ -824,7 +780,7 @@
   </dialog>
 
   <!-- JavaScript -->
-  <script src="/scripts/main.js?v=ui-refresh-3"></script>
+  <script src="/scripts/main.js?v=ui-refresh-5"></script>
 </body>
 
 </html>
